@@ -10,12 +10,12 @@ const {
   MessageFlags
 } = require('discord.js');
 
-const TOKEN = process.env.PYGDUDE_TOKEN || process.env.TOKEN;
+const TOKEN = process.env.PYGDUDE_TOKEN || process.env.TOKEN || process.env.DISCORD_TOKEN;
 const CLIENT_ID = process.env.PYGDUDE_CLIENT_ID || process.env.CLIENT_ID;
 const GUILD_ID = process.env.PYGDUDE_GUILD_ID || process.env.GUILD_ID;
 
 if (!TOKEN || !CLIENT_ID) {
-  console.error('Falta TOKEN o CLIENT_ID en las variables de entorno.');
+  console.error('Missing TOKEN (or DISCORD_TOKEN) or CLIENT_ID in environment variables.');
   process.exit(1);
 }
 
@@ -39,7 +39,6 @@ const commandBuilders = [
       opt.setName('embed').setDescription('Send inside an embed (optional)')
     ),
 
-  // 1. Useful: Dynamic Discord Timestamp Generator
   new SlashCommandBuilder()
     .setName('timestamp')
     .setDescription('Generate a global Discord timestamp right inside Discord')
@@ -67,7 +66,6 @@ const commandBuilders = [
         )
     ),
 
-  // 2. Useful: Quick Poll
   new SlashCommandBuilder()
     .setName('poll')
     .setDescription('Create a quick poll with reaction voting')
@@ -77,7 +75,6 @@ const commandBuilders = [
     .addStringOption((opt) => opt.setName('option3').setDescription('Third option (optional)'))
     .addStringOption((opt) => opt.setName('option4').setDescription('Fourth option (optional)')),
 
-  // 3. Useful: Announcement Embed
   new SlashCommandBuilder()
     .setName('announce')
     .setDescription('Post a formatted announcement embed')
@@ -101,13 +98,11 @@ const commandBuilders = [
         )
     ),
 
-  // 4. Useful: User Info
   new SlashCommandBuilder()
     .setName('userinfo')
     .setDescription('Show details about a user')
     .addUserOption((opt) => opt.setName('user').setDescription('Target user (defaults to you)')),
 
-  // 5. Useful: Server Info
   new SlashCommandBuilder()
     .setName('serverinfo')
     .setDescription('Show details about this server')
